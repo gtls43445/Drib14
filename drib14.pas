@@ -1,39 +1,64 @@
 program Drib14;
-{$mode objfpc}
-uses SysUtils;
-var a, b, d: Int64; s: string;
+
+var
+  a, b, d: Int64;
+  s: string;
 
 function GCD(x, y: Int64): Int64;
-var r: Int64;
+var
+  r: Int64;
 begin
   while y <> 0 do
   begin
     r := x mod y;
     x := y;
-    y := r
+    y := r;
   end;
-  GCD := x
+  Result := x;
 end;
 
 function ReadNumber: Int64;
-var v: LongInt;
+var
+  v: Integer;
 begin
   ReadLn(s);
-  if not TryStrToInt(Trim(s), v) then
+  if not Integer.TryParse(s, v) then
   begin
-    WriteLn('Invalid integer'); Halt(1)
+    WriteLn('Invalid integer');
+    ReadLn;
+    Halt;
   end;
-  ReadNumber := v
+  Result := v;
 end;
 
 begin
+  WriteLn('=== Скорочення дробу ===');
+  WriteLn;
+
+  Write('Введіть чисельник: ');
   a := ReadNumber;
+
+  Write('Введіть знаменник: ');
   b := ReadNumber;
+
   if b = 0 then
   begin
-    WriteLn('Zero denominator'); Halt(1)
+    WriteLn('Zero denominator');
+    ReadLn;
+    Halt;
   end;
-  if b < 0 then begin a := -a; b := -b end;
+
+  if b < 0 then
+  begin
+    a := -a;
+    b := -b;
+  end;
+
   d := GCD(Abs(a), b);
-  WriteLn(a div d, '/', b div d)
+
+  WriteLn;
+  WriteLn('Скорочений дріб: ', a div d, '/', b div d);
+  WriteLn;
+  WriteLn('Натисніть Enter для виходу...');
+  ReadLn;
 end.
